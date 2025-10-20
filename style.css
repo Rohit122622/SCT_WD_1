@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  background: linear-gradient(120deg, #7f8ff4 0%, #1ac8fc 100%);
+  min-height: 100vh;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(20, 21, 31, 0.95);
+  box-shadow: 0 2px 24px rgba(36, 66, 166, 0.1);
+  z-index: 10;
+  transition: background 0.4s, box-shadow 0.3s;
+}
+
+.navbar.scrolled {
+  background: linear-gradient(90deg, #66efd2, #5953c9);
+  box-shadow: 0 6px 32px rgba(46, 12, 107, 0.15);
+}
+
+.navbar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar li {
+  margin: 0 24px;
+}
+
+.navbar a {
+  display: block;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  text-decoration: none;
+  font-size: 1.18rem;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* Animated underline */
+.navbar a::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #14ffe9, #ffeb3b);
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transition: width 0.28s, left 0.28s;
+  border-radius: 2px;
+}
+
+.navbar a:hover, .navbar a:focus {
+  color: #14ffe9;
+}
+
+.navbar a:hover::after, .navbar a:focus::after {
+  width: 80%;
+  left: 10%;
+}
+
+@media screen and (max-width: 600px) {
+  .navbar ul {
+    flex-direction: column;
+    background: rgba(40, 44, 63, 0.95);
+  }
+  .navbar li {
+    margin: 12px 0;
+  }
+}
+
+section {
+  margin-top: 90px;
+  text-align: center;
+  padding: 36px;
+}
+
+h1 {
+  color: #faffb9;
+  font-size: 2.4rem;
+  margin-bottom: 18px;
+}
+
+p {
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.content-section {
+  display: none;
+  padding: 40px;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 0.6s ease;
+}
+
+.content-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
